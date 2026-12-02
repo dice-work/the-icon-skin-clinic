@@ -1,11 +1,11 @@
 import { Header } from "@/components/Header";
-import { Banner } from "@/components/Banner";
 import { Hero } from "@/components/Hero";
-import { SkinProgram } from "@/components/SkinProgram";
+import { Marquee } from "@/components/Marquee";
+import { Treatments } from "@/components/Treatments";
 import { Promotions } from "@/components/Promotions";
-import { BeautyTips } from "@/components/BeautyTips";
 import { Reviews } from "@/components/Reviews";
-import { Contact } from "@/components/Contact";
+import { Journal } from "@/components/Journal";
+import { Visit } from "@/components/Visit";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -13,13 +13,13 @@ export default function Home() {
     <>
       <Header />
       <main>
-        <Banner />
         <Hero />
-        <SkinProgram />
+        <Marquee />
+        <Treatments />
         <Promotions />
-        <BeautyTips />
         <Reviews />
-        <Contact />
+        <Journal />
+        <Visit />
       </main>
       <Footer />
     </>

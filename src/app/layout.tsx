@@ -1,6 +1,19 @@
 import type { Metadata, Viewport } from "next";
+import { Anuphan, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
+
+const serif = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+});
+const th = Anuphan({
+  subsets: ["thai", "latin"],
+  weight: ["200", "300", "400", "500"],
+  variable: "--font-th",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -45,7 +58,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#030190",
+  themeColor: "#0A0B2E",
   width: "device-width",
   initialScale: 1,
 };
@@ -94,8 +107,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang={site.lang} className="h-full">
-      <body className="flex min-h-full flex-col">
+    <html lang={site.lang} className={`${serif.variable} ${th.variable}`}>
+      <body>
         {children}
         <script
           type="application/ld+json"
