@@ -12,8 +12,8 @@ export const nav = [
 ] as const;
 
 export const hero = {
-  eyebrow: "Central Udonthani · ปีที่ 11",
-  portrait: { src: "/images/hero/portrait.jpg", width: 700, height: 809, alt: "ผิวกระจ่างใส เป็นธรรมชาติ" },
+  eyebrow: "The Icon Clinic Udonthani · ปีที่ 11",
+  portrait: { src: "/images/hero/portrait.jpg", width: 1400, height: 1641, alt: "ผิวกระจ่างใส เป็นธรรมชาติ" },
   card: { tag: "Signature", title: "Ultra SMAS Lifting", note: "ยกกระชับผิวหน้า ไม่ต้องผ่าตัด" },
 } as const;
 
@@ -37,7 +37,7 @@ export const treatments = {
 } as const;
 
 export const promotions = {
-  intro: "โปรโมชั่นแนะนำประจำเดือน สอบถามรายละเอียดและเงื่อนไขได้ที่คลินิก",
+  intro: "โปรโมชันแนะนำประจำเดือน สอบถามรายละเอียดและเงื่อนไขได้ที่คลินิก",
   // price "" renders as "สอบถาม"
   cards: [
     { tag: "Limited", title: "December Promotion", note: "ดีลพิเศษรับสิ้นปี", price: "" },
@@ -55,9 +55,9 @@ export const reviews = {
 
 export const journal = {
   posts: [
-    { tag: "Filler", title: "ฉีดฟิลเลอร์ตรงไหนปัง ?", desc: "รวมตำแหน่งฟิลเลอร์ยอดนิยม ช่วยเติมเต็ม ปรับรูปหน้าให้ได้สัดส่วนสวยรับกับใบหน้า" },
-    { tag: "Aftercare", title: "ดูแลผิวหลังเลเซอร์อย่างไร ?", desc: "เคล็ดลับดูแลผิวหลังทำเลเซอร์ ให้ผิวฟื้นตัวไว ลดการระคายเคือง เห็นผลดีที่สุด" },
-    { tag: "Guide", title: "โบท็อกซ์ vs ฟิลเลอร์ ต่างกันอย่างไร ?", desc: "เข้าใจความต่างของโบท็อกซ์และฟิลเลอร์ เลือกทรีตเมนต์ให้ตรงกับปัญหาผิวของคุณ" },
+    { tag: "Filler", title: "ฉีดฟิลเลอร์ตรงไหนปัง\u00a0?", desc: "รวมตำแหน่งฟิลเลอร์ยอดนิยม ช่วยเติมเต็ม ปรับรูปหน้าให้ได้สัดส่วนสวยรับกับใบหน้า" },
+    { tag: "Aftercare", title: "ดูแลผิวหลังเลเซอร์อย่างไร\u00a0?", desc: "เคล็ดลับดูแลผิวหลังทำเลเซอร์ ให้ผิวฟื้นตัวไว ลดการระคายเคือง เห็นผลดีที่สุด" },
+    { tag: "Guide", title: "โบท็อกซ์ vs ฟิลเลอร์ ต่างกันอย่างไร\u00a0?", desc: "เข้าใจความต่างของโบท็อกซ์และฟิลเลอร์ เลือกทรีตเมนต์ให้ตรงกับปัญหาผิวของคุณ" },
     { tag: "Prep", title: "เตรียมผิวก่อนทำทรีตเมนต์", desc: "สิ่งที่ควรรู้และเตรียมตัวก่อนเข้ารับบริการ เพื่อผลลัพธ์ที่ปลอดภัยและสวยยั่งยืน" },
   ],
 } as const;

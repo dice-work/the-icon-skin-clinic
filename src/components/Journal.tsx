@@ -18,8 +18,8 @@ export function Journal() {
 
       <div style={{ marginTop: 64, display: "flex", flexWrap: "wrap", gap: 64, alignItems: "stretch" }}>
         <a className="feat rv" href="#journal">
-          <div aria-hidden="true" className="orb2" style={{ position: "absolute", width: "85%", aspectRatio: 1, right: "-20%", top: "-25%", borderRadius: "50%", background: "radial-gradient(circle, rgba(75,71,214,.85), rgba(3,1,144,0) 68%)", filter: "blur(8px)" }} />
-          <div aria-hidden="true" className="orb" style={{ position: "absolute", width: "55%", aspectRatio: 1, left: "-18%", bottom: "-20%", borderRadius: "50%", background: "radial-gradient(circle, rgba(201,169,110,.4), rgba(201,169,110,0) 70%)" }} />
+          <div aria-hidden="true" className="orb2" style={{ position: "absolute", width: "85%", aspectRatio: 1, right: "-20%", top: "-25%", borderRadius: "50%", background: "radial-gradient(circle, rgba(226,140,155,.55), rgba(226,140,155,0) 68%)", filter: "blur(8px)" }} />
+          <div aria-hidden="true" className="orb" style={{ position: "absolute", width: "55%", aspectRatio: 1, left: "-18%", bottom: "-20%", borderRadius: "50%", background: "radial-gradient(circle, rgba(220,224,232,.35), rgba(220,224,232,0) 70%)" }} />
           <span className="label" style={{ position: "relative", display: "flex", justifyContent: "space-between" }}>
             <span style={{ color: "var(--gold)" }}>{feat.tag}</span>
             <span>Featured</span>
@@ -42,7 +42,7 @@ export function Journal() {
               <span className="serif num" style={{ fontSize: 21, fontWeight: 500, letterSpacing: ".06em" }}>{String(i + 2).padStart(2, "0")}</span>
               <span style={{ display: "block", minWidth: 0 }}>
                 <span className="label" style={{ display: "block", color: "var(--gold-text)" }}>{t.tag}</span>
-                <span style={{ display: "block", marginTop: 10, fontSize: 24, fontWeight: 400, lineHeight: 1.45 }}><span className="u">{t.title}</span></span>
+                <span className="post-t" style={{ display: "block", marginTop: 10, fontSize: 24, fontWeight: 400, lineHeight: 1.45 }}><span className="u">{t.title}</span></span>
                 <span style={{ display: "block", marginTop: 8, fontSize: 15, fontWeight: 300, lineHeight: 1.75, color: "var(--muted)" }}>{t.desc}</span>
               </span>
               <Arrow className="go" size={26} strokeWidth={1.2} />

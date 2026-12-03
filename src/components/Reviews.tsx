@@ -10,7 +10,7 @@ export function Reviews() {
   const label = reviews.cases[caseIdx];
 
   return (
-    <section id="reviews" className="on-dark section-dark">
+    <section id="reviews" className="band band-blush">
       <div className="wrap" style={{ display: "flex", flexWrap: "wrap", gap: 72, alignItems: "center" }}>
         <div className="rv" style={{ flex: "1 1 420px", minWidth: 0 }}>
           <p className="eyebrow">Reviews</p>
@@ -32,19 +32,19 @@ export function Reviews() {
           </div>
 
           {/* Placeholder — replace with a real, consented customer quote */}
-          <figure style={{ margin: "48px 0 0", paddingTop: 28, borderTop: "1px solid var(--line-dark)" }}>
-            <blockquote style={{ margin: 0, fontSize: 22, fontWeight: 300, lineHeight: 1.7 }}>[คำรีวิวจริงจากลูกค้า — {label}]</blockquote>
-            <figcaption className="label" style={{ marginTop: 16, color: "var(--gold)" }}>[ชื่อลูกค้า] · {label}</figcaption>
+          <figure style={{ margin: "48px 0 0", paddingTop: 28, borderTop: "1px solid var(--line)" }}>
+            <blockquote className="quote" style={{ margin: 0, fontSize: 22, fontWeight: 300, lineHeight: 1.7 }}>[คำรีวิวจริงจากลูกค้า — {label}]</blockquote>
+            <figcaption className="label" style={{ marginTop: 16, color: "var(--red)" }}>[ชื่อลูกค้า] · {label}</figcaption>
           </figure>
         </div>
 
         <div className="rv" style={{ flex: "1 1 520px", minWidth: 0 }}>
           <div className="ba">
-            <div className="ba-layer" style={{ backgroundColor: "#1A1B4F", color: "rgba(246,242,234,.6)" }}>[รูปก่อนทำ — {label}]</div>
-            <div className="ba-layer" style={{ backgroundColor: "#2C2E7A", color: "rgba(246,242,234,.75)", clipPath: `inset(0 0 0 ${pos}%)` }}>[รูปหลังทำ — {label}]</div>
+            <div className="ba-layer" style={{ backgroundColor: "#DCE0E8", color: "var(--muted)" }}>[รูปก่อนทำ — {label}]</div>
+            <div className="ba-layer" style={{ backgroundColor: "#C2C8D4", color: "var(--navy)", clipPath: `inset(0 0 0 ${pos}%)` }}>[รูปหลังทำ — {label}]</div>
             <span className="ba-tag" style={{ left: 24 }}>BEFORE</span>
             <span className="ba-tag" style={{ right: 24 }}>AFTER</span>
-            <div aria-hidden="true" style={{ position: "absolute", top: 0, bottom: 0, left: `${pos}%`, width: 1, background: "var(--gold)" }} />
+            <div aria-hidden="true" style={{ position: "absolute", top: 0, bottom: 0, left: `${pos}%`, width: 1, background: "var(--red)" }} />
             <input
               className="ba-range"
               type="range"

@@ -16,7 +16,7 @@ export function Promotions() {
         {promotions.cards.map((p, i) => (
           <a key={p.title} className="promo" href="#visit">
             <span className="label" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ color: "var(--gold)" }}>{p.tag}</span>
+              <span style={{ color: "var(--red)" }}>{p.tag}</span>
               <span className="serif" style={{ fontSize: 17, fontWeight: 500, letterSpacing: ".08em" }}>{String(i + 1).padStart(2, "0")}</span>
             </span>
             <span className="serif" style={{ display: "block", marginTop: 48, fontSize: 40, fontWeight: 300, lineHeight: 1.05 }}>{p.title}</span>

@@ -9,10 +9,12 @@ export function Visit() {
           ครบทุกความสวย <span className="serif accent" style={{ whiteSpace: "nowrap" }}>ที่เดียวจบ</span>
         </h2>
         <p style={{ margin: "24px auto 0", maxWidth: 520, fontSize: 16, fontWeight: 300, lineHeight: 1.8, color: "var(--muted)" }}>
-          {site.address.street} · เปิดทุกวัน 11.30 – 20.00 น.
+          {site.address.street} · <span style={{ whiteSpace: "nowrap" }}>เปิดทุกวัน 11.30 – 20.00 น.</span>
         </p>
-        <div style={{ marginTop: 44, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 16 }}>
+        <div className="contact-btns">
           <a className="btn btn-dark" href={`tel:${site.telephoneHref}`}>โทร {site.telephone}</a>
+          <a className="btn btn-line" href={site.social.line} target="_blank" rel="noopener noreferrer">LINE</a>
+          <a className="btn btn-line" href={site.social.messenger} target="_blank" rel="noopener noreferrer">Messenger</a>
           <a className="btn btn-line" href={site.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
         </div>
       </div>

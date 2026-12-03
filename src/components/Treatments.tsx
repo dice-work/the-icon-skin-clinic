@@ -10,7 +10,7 @@ export function Treatments() {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="treatments" className="on-dark section-dark">
+    <section id="treatments" className="band band-sand">
       <div className="wrap">
         <div className="sec-head rv">
           <div>
@@ -21,7 +21,7 @@ export function Treatments() {
         </div>
 
         <div className="split">
-          <div className="rv" style={{ flex: "1 1 560px", minWidth: 0, borderTop: "1px solid var(--line-dark)" }}>
+          <div className="rv" style={{ flex: "1 1 560px", minWidth: 0, borderTop: "1px solid var(--line)" }}>
             {treatments.items.map((it, i) => (
               <button
                 key={it.en}
@@ -32,7 +32,7 @@ export function Treatments() {
                 onFocus={() => setActive(i)}
                 onClick={() => setActive(i)}
               >
-                <span className="serif num-sm" style={{ color: "var(--gold)" }}>{no(i)}</span>
+                <span className="serif num-sm" style={{ color: "var(--red)" }}>{no(i)}</span>
                 <span className="t" style={{ display: "block", minWidth: 0 }}>
                   <span style={{ display: "block", fontSize: "clamp(24px, 2.6vw, 38px)", fontWeight: 300, lineHeight: 1.35 }}>{it.th}</span>
                   <span className="label" style={{ display: "block", marginTop: 4, opacity: 0.7 }}>{it.en}</span>

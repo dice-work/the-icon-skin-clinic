@@ -22,22 +22,22 @@ export function Hero() {
           {site.slogan}
         </p>
         <p className="fade" style={{ margin: "12px 0 0", maxWidth: 440, fontSize: 16, fontWeight: 300, lineHeight: 1.8, color: "var(--muted)", animationDelay: "1s" }}>
-          {site.tagline} — ดูแลผิว สิว ฝ้า กระ ริ้วรอย ยกกระชับ และปรับรูปหน้า โดยทีมแพทย์ที่เซ็นทรัล อุดรธานี
+          {site.tagline} — ดูแลผิว สิว ฝ้า กระ ริ้วรอย ยกกระชับ และปรับรูปหน้า โดยทีมแพทย์
         </p>
 
         <div className="fade" style={{ marginTop: 40, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 28, animationDelay: "1.15s" }}>
           <a className="btn btn-dark" href="#visit">ปรึกษาฟรี <Arrow /></a>
-          <a className="link-gold" href={`tel:${site.telephoneHref}`} style={{ fontSize: 15, letterSpacing: ".06em" }}>{site.telephone}</a>
+          <a className="link-red" href={`tel:${site.telephoneHref}`} style={{ fontSize: 15, letterSpacing: ".06em" }}>{site.telephone}</a>
         </div>
 
         <dl className="fade" style={{ margin: "64px 0 0", display: "flex", flexWrap: "wrap", gap: 48, animationDelay: "1.3s" }}>
           <div>
             <dt className="label" style={{ color: "var(--gold-text)" }}>Open daily</dt>
-            <dd className="serif" style={{ margin: "6px 0 0", fontSize: 26, fontWeight: 500 }}>11.30 – 20.00</dd>
+            <dd className="serif" style={{ margin: "6px 0 0", fontSize: 20, fontWeight: 500 }}>11.30 – 20.00</dd>
           </div>
           <div>
             <dt className="label" style={{ color: "var(--gold-text)" }}>Location</dt>
-            <dd style={{ margin: "6px 0 0", fontSize: 20, fontWeight: 300 }}>เซ็นทรัล อุดรธานี</dd>
+            <dd style={{ margin: "6px 0 0", fontSize: 20, fontWeight: 300 }}>ชั้น 3 เซ็นทรัล อุดรธานี</dd>
           </div>
         </dl>
       </div>
