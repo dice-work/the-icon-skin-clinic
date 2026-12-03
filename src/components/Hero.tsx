@@ -44,7 +44,7 @@ export function Hero() {
 
       <div className="hero-media">
         <div className="arch">
-          <Image src={hero.portrait.src} alt={hero.portrait.alt} width={hero.portrait.width} height={hero.portrait.height} priority sizes="(max-width: 720px) 100vw, 500px" />
+          <Image src={hero.portrait.src} alt={hero.portrait.alt} width={hero.portrait.width} height={hero.portrait.height} priority quality={90} sizes="(max-width: 720px) 100vw, 560px" />
         </div>
         <div aria-hidden="true" className="arch-line fade" />
         <div aria-hidden="true" className="seal fade">

@@ -13,7 +13,7 @@ export const nav = [
 
 export const hero = {
   eyebrow: "The Icon Clinic Udonthani · ปีที่ 11",
-  portrait: { src: "/images/hero/portrait.jpg", width: 1400, height: 1641, alt: "ผิวกระจ่างใส เป็นธรรมชาติ" },
+  portrait: { src: "/images/hero/portrait.webp", width: 2316, height: 2716, alt: "ผิวกระจ่างใส เป็นธรรมชาติ" },
   card: { tag: "Signature", title: "Ultra SMAS Lifting", note: "ยกกระชับผิวหน้า ไม่ต้องผ่าตัด" },
 } as const;
 
