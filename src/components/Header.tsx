@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { nav } from "@/lib/content";
+import type { Dict } from "@/lib/content";
 import { site } from "@/lib/site";
+import { Flag } from "./icons";
 
-export function Header() {
+export function Header({ c }: { c: Dict }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -26,28 +27,31 @@ export function Header() {
             className={`burger ${open ? "on" : ""}`}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? "ปิดเมนู" : "เปิดเมนู"}
+            aria-label={open ? c.ui.closeMenu : c.ui.openMenu}
             onClick={() => setOpen(!open)}
           >
             <span />
             <span />
           </button>
-          <a href="#" aria-label={`${site.name} — หน้าแรก`} className="focus-gold" onClick={close}>
+          <a href="#" aria-label={`${site.name} — ${c.ui.home}`} className="focus-gold" onClick={close}>
             <Image src="/images/logo/logo.png" alt={site.name} width={1536} height={1024} priority style={{ height: 44, width: "auto" }} />
           </a>
         </div>
-        <nav className="nav-links" aria-label="เมนูหลัก">
-          {nav.map((n) => (
+        <nav className="nav-links" aria-label={c.ui.mainNav}>
+          {c.nav.map((n) => (
             <a key={n.href} href={n.href}>{n.label}</a>
           ))}
         </nav>
-        <a className="btn btn-line btn-sm nav-cta" href="#visit" onClick={close}>นัดหมายปรึกษา</a>
+        <div className="nav-end">
+          <a className="lang-switch" href={c.ui.switchLang.href} hrefLang={c.ui.switchLang.label.toLowerCase()} aria-label={c.ui.switchLang.aria}><Flag code={c.ui.switchLang.label === "EN" ? "en" : "th"} />{c.ui.switchLang.label}</a>
+          <a className="btn btn-line btn-sm nav-cta" href="#visit" onClick={close}>{c.ui.book}</a>
+        </div>
       </div>
 
       {open && (
-        <nav id="mobile-menu" className="menu" aria-label="เมนูหลัก">
+        <nav id="mobile-menu" className="menu" aria-label={c.ui.mainNav}>
           <div className="wrap">
-            {nav.map((n, i) => (
+            {c.nav.map((n, i) => (
               <a key={n.href} href={n.href} onClick={close} style={{ animationDelay: `${0.04 * i}s` }}>
                 <span className="serif" style={{ fontSize: 15, color: "var(--red)" }}>{String(i + 1).padStart(2, "0")}</span>
                 {n.label}

@@ -2,12 +2,12 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { banners } from "@/lib/content";
+import { fill, type Dict } from "@/lib/content";
 import { Arrow } from "./icons";
 
-const n = banners.length;
-
-export function Banner() {
+export function Banner({ c }: { c: Dict }) {
+  const banners = c.banners;
+  const n = banners.length;
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const go = (k: number) => setI((k + n) % n);
@@ -16,10 +16,10 @@ export function Banner() {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => setI((k) => (k + 1) % n), 5000);
     return () => clearInterval(t);
-  }, [paused]);
+  }, [paused, n]);
 
   return (
-    <section className="wrap fade banner-wrap" aria-roledescription="carousel" aria-label="แบนเนอร์และโปรโมชัน">
+    <section className="wrap fade banner-wrap" aria-roledescription="carousel" aria-label={c.ui.carousel}>
       <div
         className="banner"
         onMouseEnter={() => setPaused(true)}
@@ -47,21 +47,21 @@ export function Banner() {
                   <a className="slide-cta" href={b.cta.href} tabIndex={k === i ? 0 : -1}>{b.cta.label} <Arrow size={16} /></a>
                 </div>
                 {/* Placeholder slot: replace with real promotion artwork (1942x809) */}
-                <span className="slide-ph">ตัวอย่าง · ใส่แบนเนอร์โปรโมชันจริง 1942×809</span>
+                <span className="slide-ph">{c.ui.bannerPlaceholder}</span>
               </>
             )}
           </div>
         ))}
 
-        <button type="button" className="car-btn" style={{ left: 20 }} onClick={() => go(i - 1)} aria-label="สไลด์ก่อนหน้า">
+        <button type="button" className="car-btn" style={{ left: 20 }} onClick={() => go(i - 1)} aria-label={c.ui.prevSlide}>
           <span style={{ display: "flex", transform: "scaleX(-1)" }}><Arrow /></span>
         </button>
-        <button type="button" className="car-btn" style={{ right: 20 }} onClick={() => go(i + 1)} aria-label="สไลด์ถัดไป">
+        <button type="button" className="car-btn" style={{ right: 20 }} onClick={() => go(i + 1)} aria-label={c.ui.nextSlide}>
           <Arrow />
         </button>
         <div className="car-dots">
           {banners.map((_, k) => (
-            <button key={k} type="button" className={`dot ${k === i ? "on" : ""}`} onClick={() => go(k)} aria-label={`ไปสไลด์ที่ ${k + 1}`} aria-current={k === i} />
+            <button key={k} type="button" className={`dot ${k === i ? "on" : ""}`} onClick={() => go(k)} aria-label={fill(c.ui.goToSlide, { n: k + 1 })} aria-current={k === i} />
           ))}
         </div>
       </div>

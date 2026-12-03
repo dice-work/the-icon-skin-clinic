@@ -1,13 +1,14 @@
-import { promotions } from "@/lib/content";
+import type { Dict } from "@/lib/content";
 import { Arrow } from "./icons";
 
-export function Promotions() {
+export function Promotions({ c }: { c: Dict }) {
+  const promotions = c.promotions;
   return (
     <section id="promotions" className="wrap" style={{ paddingBlock: "var(--sec-y)" }}>
       <div className="sec-head rv">
         <div>
-          <p className="eyebrow">Promotions</p>
-          <h2 className="serif h2">Seasonal <span className="accent">privileges</span></h2>
+          <p className="eyebrow">{c.heads.promotions.eyebrow}</p>
+          <h2 className="serif h2">{c.heads.promotions.title} <span className="accent">{c.heads.promotions.em}</span></h2>
         </div>
         <p className="lede">{promotions.intro}</p>
       </div>
@@ -25,8 +26,8 @@ export function Promotions() {
             <span className="ph" style={{ marginTop: 32 }} />
             <span style={{ marginTop: 22, display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 12 }}>
               <span>
-                <span className="muted label" style={{ display: "block" }}>{p.price ? "เริ่มต้น" : "ราคา"}</span>
-                <span className="serif" style={{ display: "block", marginTop: 4, fontSize: 34, fontWeight: 400, lineHeight: 1 }}>{p.price || "สอบถาม"}</span>
+                <span className="muted label" style={{ display: "block" }}>{p.price ? c.ui.priceFrom : c.ui.price}</span>
+                <span className="serif" style={{ display: "block", marginTop: 4, fontSize: 34, fontWeight: 400, lineHeight: 1 }}>{p.price || c.ui.askPrice}</span>
               </span>
               <Arrow className="go" size={26} strokeWidth={1.2} />
             </span>

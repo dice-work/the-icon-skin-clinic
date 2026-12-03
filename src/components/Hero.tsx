@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { hero } from "@/lib/content";
-import { site } from "@/lib/site";
+import type { Dict } from "@/lib/content";
 import { Arrow, Spark } from "./icons";
 
-export function Hero() {
+export function Hero({ c }: { c: Dict }) {
+  const hero = c.hero;
   return (
     <section id="top" className="wrap hero">
       <div className="hero-copy">
@@ -13,19 +13,19 @@ export function Hero() {
         </div>
 
         <h1 className="serif">
-          <span className="ln"><span style={{ animationDelay: ".35s" }}>The art of</span></span>
-          <span className="ln"><span className="accent" style={{ animationDelay: ".5s" }}>ageless</span></span>
-          <span className="ln"><span style={{ animationDelay: ".65s" }}>radiance.</span></span>
+          <span className="ln"><span style={{ animationDelay: ".35s" }}>{c.heads.hero[0]}</span></span>
+          <span className="ln"><span className="accent" style={{ animationDelay: ".5s" }}>{c.heads.hero[1]}</span></span>
+          <span className="ln"><span style={{ animationDelay: ".65s" }}>{c.heads.hero[2]}</span></span>
         </h1>
 
         <p className="fade" style={{ margin: "32px 0 0", fontSize: "clamp(22px, 2.2vw, 30px)", fontWeight: 300, lineHeight: 1.5, animationDelay: ".9s" }}>
-          {site.slogan}
+          {hero.slogan}
         </p>
         <p className="fade" style={{ margin: "12px 0 0", maxWidth: 440, fontSize: 16, fontWeight: 300, lineHeight: 1.8, color: "var(--muted)", animationDelay: "1s" }}>
-          {site.tagline} — ดูแลผิว สิว ฝ้า กระ ริ้วรอย ยกกระชับ และปรับรูปหน้า โดยทีมแพทย์
+          {hero.body}
         </p>
 
-        <a className="btn btn-dark fade" href="#visit" style={{ marginTop: 40, animationDelay: "1.15s" }}>ปรึกษาฟรี <Arrow /></a>
+        <a className="btn btn-dark fade" href="#visit" style={{ marginTop: 40, animationDelay: "1.15s" }}>{c.ui.consult} <Arrow /></a>
       </div>
 
       <div className="hero-media">
