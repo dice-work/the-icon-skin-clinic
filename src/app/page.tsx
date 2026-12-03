@@ -1,4 +1,5 @@
 import { Header } from "@/components/Header";
+import { Banner } from "@/components/Banner";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { Treatments } from "@/components/Treatments";
@@ -13,6 +14,7 @@ export default function Home() {
     <>
       <Header />
       <main>
+        <Banner />
         <Hero />
         <Marquee />
         <Treatments />

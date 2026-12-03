@@ -38,6 +38,7 @@ export const site = {
   geo: { lat: 17.4025, lng: 102.7877 },
   social: {
     facebook: "https://www.facebook.com/theiconskinth",
+    facebookName: "The Icon Clinic Udonthani",
     line: "https://nav.cx/fsHFaDK",
     messenger: "https://m.me/theiconskinth",
     instagram: "https://www.instagram.com/theiconclinicth",

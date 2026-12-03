@@ -17,6 +17,16 @@ export const hero = {
   card: { tag: "Signature", title: "Ultra SMAS Lifting", note: "ยกกระชับผิวหน้า ไม่ต้องผ่าตัด" },
 } as const;
 
+/**
+ * Top slideshow. Real banners are images at 1942x809 (about 2.4:1).
+ * The two "promo" slides are placeholders until real promotion artwork arrives.
+ */
+export const banners = [
+  { kind: "image", src: "/images/banner/main-banner.png", width: 1942, height: 809, alt: "The Icon Clinic Udonthani — ก้าวสู่ปีที่ 11 ด้วยความมุ่งมั่นที่จะดูแลคุณให้ดีที่สุดเสมอ" },
+  { kind: "promo", tone: "wine", eyebrow: "Limited · December", title: "December", italic: "Promotion", note: "ดีลพิเศษรับสิ้นปี สอบถามรายละเอียดได้ที่คลินิก", cta: { label: "ดูโปรโมชัน", href: "#promotions" } },
+  { kind: "promo", tone: "royal", eyebrow: "Signature treatment", title: "Ultra SMAS", italic: "Lifting", note: "ยกกระชับผิวหน้า ไม่ต้องผ่าตัด", cta: { label: "ปรึกษาฟรี", href: "#visit" } },
+] as const;
+
 export const marquee = [
   "Ultra SMAS Lifting",
   "Glass Skin Laser",
