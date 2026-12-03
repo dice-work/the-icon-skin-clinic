@@ -1,57 +1,38 @@
-import { promotions } from "@/lib/content";
-import { Figure } from "./Figure";
-import { Reveal } from "./Reveal";
+import type { Dict } from "@/lib/content";
+import { Arrow } from "./icons";
 
-export function Promotions() {
+export function Promotions({ c }: { c: Dict }) {
+  const promotions = c.promotions;
   return (
-    <section id="promotions" aria-labelledby="promotions-heading" className="relative isolate overflow-hidden py-16 md:py-24">
-      <div className="container-x">
-        <Reveal className="ring-lux flex flex-col gap-4 overflow-hidden rounded-3xl px-6 py-6 text-white sm:flex-row sm:items-center sm:justify-between md:px-9">
-          <div className="glass-dark absolute inset-0 -z-10 rounded-3xl" />
-          <div>
-            <p className="text-xs font-medium tracking-[0.28em] text-champagne">SPECIAL OFFERS</p>
-            <h2 id="promotions-heading" className="mt-1 text-2xl font-semibold md:text-3xl">
-              {promotions.heading}
-            </h2>
-            <p className="mt-1 text-sm text-white/80">{promotions.subheading}</p>
-          </div>
-          <a
-            href={promotions.cta.href}
-            className="btn-lux inline-flex w-fit items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-medium text-brand transition-transform hover:-translate-y-0.5"
-          >
-            {promotions.cta.label}
-          </a>
-        </Reveal>
-
-        <div className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4">
-          {promotions.cards.map((card, i) => (
-            <Reveal key={card.title} delay={i * 80}>
-              <a
-                href={card.href}
-                className="group ring-lux flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-[0_18px_50px_-26px_rgba(3,1,144,0.4)] transition-all duration-300 hover:-translate-y-1.5"
-              >
-                <div className="relative aspect-square w-full overflow-hidden">
-                  <Figure
-                    src={card.image}
-                    alt={`${card.title} ${card.note}`}
-                    label={card.title}
-                    sizes="(max-width: 1024px) 50vw, 280px"
-                    className="transition-transform duration-500 group-hover:scale-110"
-                  />
-                  {card.price ? (
-                    <span className="absolute bottom-3 right-3 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white shadow-lg">
-                      {card.price}
-                    </span>
-                  ) : null}
-                </div>
-                <div className="p-4">
-                  <h3 className="text-sm font-semibold text-brand">{card.title}</h3>
-                  <p className="mt-1 text-xs text-ink/70">{card.note}</p>
-                </div>
-              </a>
-            </Reveal>
-          ))}
+    <section id="promotions" className="wrap" style={{ paddingBlock: "var(--sec-y)" }}>
+      <div className="sec-head rv">
+        <div>
+          <p className="eyebrow">{c.heads.promotions.eyebrow}</p>
+          <h2 className="serif h2">{c.heads.promotions.title} <span className="accent">{c.heads.promotions.em}</span></h2>
         </div>
+        <p className="lede">{promotions.intro}</p>
+      </div>
+
+      <div className="cards rv">
+        {promotions.cards.map((p, i) => (
+          <a key={p.title} className="promo" href="#visit">
+            <span className="label" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={{ color: "var(--red)" }}>{p.tag}</span>
+              <span className="serif" style={{ fontSize: 17, fontWeight: 500, letterSpacing: ".08em" }}>{String(i + 1).padStart(2, "0")}</span>
+            </span>
+            <span className="serif" style={{ display: "block", marginTop: 48, fontSize: 40, fontWeight: 300, lineHeight: 1.05 }}>{p.title}</span>
+            <span className="muted" style={{ display: "block", marginTop: 12, fontSize: 16, fontWeight: 300, lineHeight: 1.7 }}>{p.note}</span>
+            <span style={{ flex: "1 1 auto" }} />
+            <span className="ph" style={{ marginTop: 32 }} />
+            <span style={{ marginTop: 22, display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 12 }}>
+              <span>
+                <span className="muted label" style={{ display: "block" }}>{p.price ? c.ui.priceFrom : c.ui.price}</span>
+                <span className="serif" style={{ display: "block", marginTop: 4, fontSize: 34, fontWeight: 400, lineHeight: 1 }}>{p.price || c.ui.askPrice}</span>
+              </span>
+              <Arrow className="go" size={26} strokeWidth={1.2} />
+            </span>
+          </a>
+        ))}
       </div>
     </section>
   );

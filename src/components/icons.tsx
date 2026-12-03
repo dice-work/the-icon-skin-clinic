@@ -1,129 +1,110 @@
-import type { SVGProps } from "react";
+type P = { size?: number; className?: string; strokeWidth?: number };
 
-export function ChevronLeft(props: SVGProps<SVGSVGElement>) {
+export function Arrow({ size = 18, className, strokeWidth = 1.5 }: P) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+    <svg aria-hidden="true" className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth}>
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+export function Spark({ size = 22 }: P) {
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="var(--gold)" strokeWidth="1.2">
+      <path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" />
+    </svg>
+  );
+}
+
+export function Split({ size = 22 }: P) {
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
+      <path d="M9 6l-6 6 6 6M15 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+export function Phone({ size = 18 }: P) {
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+    </svg>
+  );
+}
+
+export function Line({ size = 22 }: P) {
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24">
+      <mask id="icon-line-text">
+        <rect width="24" height="24" fill="#fff" />
+        <text x="12" y="13.1" textAnchor="middle" fontSize="5.4" fontWeight="700" fontFamily="system-ui, sans-serif" fill="#000">LINE</text>
+      </mask>
+      <path fill="currentColor" mask="url(#icon-line-text)" d="M12 3C6.48 3 2 6.58 2 11c0 3.95 3.55 7.26 8.35 7.89.32.07.77.21.88.49.1.25.07.65.03.9l-.14.85c-.04.25-.2.98.86.53 1.06-.45 5.72-3.37 7.8-5.77C21.21 14.31 22 12.75 22 11c0-4.42-4.48-8-10-8Z" />
+    </svg>
+  );
+}
+
+export function Messenger({ size = 22 }: P) {
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24">
+      {/* bubble with the bolt cut out (evenodd) */}
       <path
-        d="M15 5l-7 7 7 7"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-export function ChevronRight(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-      <path
-        d="M9 5l7 7-7 7"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-export function FacebookIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
-      <path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z" />
-    </svg>
-  );
-}
-
-export function LineIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
-      <path d="M12 2C6.48 2 2 5.69 2 10.23c0 4.07 3.55 7.48 8.35 8.12.32.07.77.21.88.49.1.25.07.65.03.9l-.14.85c-.04.25-.2.98.86.53s5.7-3.36 7.78-5.75c1.43-1.57 2.24-3.34 2.24-5.14C22 5.69 17.52 2 12 2zM8.09 12.86H6.1a.53.53 0 01-.53-.53V8.36a.53.53 0 011.06 0v3.44h1.46a.53.53 0 010 1.06zm2.07-.53a.53.53 0 01-1.06 0V8.36a.53.53 0 011.06 0v3.97zm4.77 0a.53.53 0 01-.36.5.55.55 0 01-.17.03.53.53 0 01-.43-.21l-2.04-2.77v2.45a.53.53 0 01-1.06 0V8.36a.53.53 0 01.36-.5.53.53 0 01.6.18l2.04 2.78V8.36a.53.53 0 011.06 0v3.97zm3.3-2.51a.53.53 0 010 1.06h-1.46v.93h1.46a.53.53 0 010 1.05h-1.99a.53.53 0 01-.53-.52V8.36a.53.53 0 01.53-.53h1.99a.53.53 0 010 1.06h-1.46v.93h1.46z" />
-    </svg>
-  );
-}
-
-export function InstagramIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-      <rect
-        x="3"
-        y="3"
-        width="18"
-        height="18"
-        rx="5"
-        stroke="currentColor"
-        strokeWidth="1.8"
-      />
-      <circle
-        cx="12"
-        cy="12"
-        r="4"
-        stroke="currentColor"
-        strokeWidth="1.8"
-      />
-      <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" />
-    </svg>
-  );
-}
-
-export function PhoneIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-      <path
-        d="M4.5 5.5c0-.55.45-1 1-1h2.2c.46 0 .86.31.97.76l.9 3.6c.1.4-.03.82-.34 1.09l-1.5 1.3a13 13 0 006 6l1.3-1.5c.27-.31.69-.44 1.09-.34l3.6.9c.45.11.76.51.76.97v2.2c0 .55-.45 1-1 1A15.5 15.5 0 014.5 5.5z"
         fill="currentColor"
+        fillRule="evenodd"
+        d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.15.26.35.27.57l.05 1.78a.8.8 0 0 0 1.12.71l1.98-.87a.8.8 0 0 1 .53-.04c.91.25 1.87.38 2.91.38 5.64 0 10-4.13 10-9.7S17.64 2 12 2ZM6 15.07l2.94-4.66a1.5 1.5 0 0 1 2.17-.4l2.34 1.75a.6.6 0 0 0 .72 0l3.16-2.4c.42-.32.97.18.69.63l-2.94 4.66a1.5 1.5 0 0 1-2.17.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.18-.69-.63Z"
       />
     </svg>
   );
 }
 
-export function SparkleIcon(props: SVGProps<SVGSVGElement>) {
+export function Facebook({ size = 20 }: P) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-      <path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6L12 3z" fill="currentColor" />
-      <circle cx="18.5" cy="5.5" r="1.2" fill="currentColor" />
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07Z" />
     </svg>
   );
 }
 
-export function DropletIcon(props: SVGProps<SVGSVGElement>) {
+export function Pin({ size = 22 }: P) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-      <path d="M12 3c3 4 6 7 6 10.5A6 6 0 016 13.5C6 10 9 7 12 3z" fill="currentColor" />
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" />
+      <circle cx="12" cy="10" r="2.5" />
     </svg>
   );
 }
 
-export function ShieldIcon(props: SVGProps<SVGSVGElement>) {
+export function Chat({ size = 22 }: P) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-      <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" fill="currentColor" />
-      <path d="M9 12l2 2 4-4" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+      <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.45L3 20.5l1.6-4.9A8.5 8.5 0 1 1 21 11.5Z" />
+      <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
 }
 
-export function HeartIcon(props: SVGProps<SVGSVGElement>) {
+/** Round flag for the language switch (sliced to a circle by .flag). */
+export function Flag({ code }: { code: "th" | "en" }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-      <path d="M12 20s-6.5-4.3-8.7-8.3C1.6 8.3 3.2 5.5 6.1 5.5c1.9 0 3.1 1.1 3.9 2.2.8-1.1 2-2.2 3.9-2.2 2.9 0 4.5 2.8 2.8 6.2C18.5 15.7 12 20 12 20z" fill="currentColor" />
-    </svg>
-  );
-}
-
-export function ClockIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
-      <path
-        d="M12 7.5V12l3 2"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <span className="flag" aria-hidden="true">
+      {code === "th" ? (
+        <svg viewBox="0 0 9 6" preserveAspectRatio="xMidYMid slice">
+          <rect width="9" height="6" fill="#A51931" />
+          <rect y="1" width="9" height="4" fill="#F4F5F8" />
+          <rect y="2" width="9" height="2" fill="#2D2A4A" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice">
+          <clipPath id="flag-uk-s">
+            <path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" />
+          </clipPath>
+          <rect width="60" height="30" fill="#012169" />
+          <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" strokeWidth="6" />
+          <path d="M0,0 L60,30 M60,0 L0,30" clipPath="url(#flag-uk-s)" stroke="#C8102E" strokeWidth="4" />
+          <path d="M30,0 v30 M0,15 h60" stroke="#fff" strokeWidth="10" />
+          <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" strokeWidth="6" />
+        </svg>
+      )}
+    </span>
   );
 }

@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   images: {
     // Serve modern formats for smaller payloads / better LCP
     formats: ["image/avif", "image/webp"],
+    // 90 is used by the hero portrait; 75 stays the default for everything else
+    qualities: [75, 90],
     // In dev, don't hold optimized variants so swapped images show immediately.
     // In production, cache ~30 days to avoid re-optimizing rarely-changing assets.
     minimumCacheTTL: isProd ? MONTH : 0,

@@ -27,7 +27,7 @@ export const site = {
   hours: "จ.–อา. 11.30 – 20.00 น.",
   hoursSchema: "Mo-Su 11:30-20:00",
   address: {
-    street: "ศูนย์การค้าเซ็นทรัล อุดรธานี",
+    street: "ชั้น 3 ศูนย์การค้าเซ็นทรัล อุดรธานี",
     city: "อุดรธานี",
     region: "อุดรธานี",
     postalCode: "41000",
@@ -38,7 +38,9 @@ export const site = {
   geo: { lat: 17.4025, lng: 102.7877 },
   social: {
     facebook: "https://www.facebook.com/theiconskinth",
-    line: "https://line.me/",
+    facebookName: "The Icon Clinic Udonthani",
+    line: "https://nav.cx/fsHFaDK",
+    messenger: "https://m.me/theiconskinth",
     instagram: "https://www.instagram.com/theiconclinicth",
   },
 } as const;
